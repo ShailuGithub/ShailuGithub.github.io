@@ -35,14 +35,14 @@
   nav a.active::before { content:""; position:absolute; left:-18px; top:50%; width:8px; height:8px; margin-top:-4px; border-radius:50%; background:#a9ff5b; }
 
   .hero { padding:140px 0 56px; }
-  .photo { float:right; width:170px; height:170px; border-radius:50%; object-fit:cover; border:3px solid var(--sec); box-shadow:0 0 40px #a476ff40; margin:-20px 0 16px 24px; }
-  .title-row { clear:none; }
-  .wall { clear:both; }
-  @media (max-width:767px) { .photo { float:none; display:block; width:130px; height:130px; margin:0 0 20px; } }
+  .head { display:flex; align-items:center; justify-content:space-between; gap:56px; }
+  .intro { flex:1; min-width:0; max-width:620px; }
+  .photo { flex:none; width:260px; height:260px; border-radius:50%; object-fit:cover; border:3px solid var(--sec); box-shadow:0 0 40px #a476ff40; }
+  @media (max-width:767px) { .head { flex-direction:column-reverse; align-items:flex-start; gap:24px; } .photo { width:150px; height:150px; } }
   .hello { color:var(--muted); font-size:1.1rem; margin-bottom:16px; }
-  .title-row { display:flex; flex-wrap:wrap; align-items:center; gap:24px 48px; }
+  .title-row { display:flex; flex-direction:column; gap:20px; }
   h1 { font-size:clamp(3rem,7vw,3.75rem); font-weight:500; line-height:1; }
-  .tagline { flex:1; min-width:260px; color:var(--muted); font-size:clamp(1rem,2.4vw,1.5rem); }
+  .tagline { color:var(--muted); font-size:clamp(1rem,2vw,1.25rem); line-height:1.6; }
   .shiny { background:linear-gradient(135deg,#7c4dff 25%,#b9a0ff 50%,#7c4dff 75%); background-size:400% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 3s linear infinite; }
   @keyframes shine { 0% { background-position:100% 50%; } 30%,70% { background-position:0% 50%; } }
 
@@ -139,7 +139,8 @@
 
 <section id="home" class="hero">
   <div class="inner">
-    <img class="photo" src="assets/photo.jpg" alt="Shailesh Kumar" width="170" height="170">
+    <div class="head">
+    <div class="intro">
     <p class="hello">Hi, I'm Shailesh Kumar</p>
     <div class="title-row">
       <h1>Java Backend<br>Developer</h1>
@@ -147,6 +148,9 @@
     </div>
     <div class="icons" data-icons></div>
     <a class="resume" href="assets/Shailesh_Kumar_Resume.pdf" download>Download resume</a>
+    </div>
+    <img class="photo" src="assets/photo.jpg" alt="Shailesh Kumar" width="260" height="260">
+    </div>
 
     <div class="wall"><div class="track" id="track"></div></div>
 
