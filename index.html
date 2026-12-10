@@ -26,6 +26,10 @@
   nav a.active::before { content:""; position:absolute; left:-18px; top:50%; width:8px; height:8px; margin-top:-4px; border-radius:50%; background:#a9ff5b; }
 
   .hero { padding:140px 0 56px; }
+  .photo { float:right; width:170px; height:170px; border-radius:50%; object-fit:cover; border:3px solid var(--sec); box-shadow:0 0 40px #a476ff40; margin:-20px 0 16px 24px; }
+  .title-row { clear:none; }
+  .wall { clear:both; }
+  @media (max-width:767px) { .photo { float:none; display:block; width:130px; height:130px; margin:0 0 20px; } }
   .hello { color:var(--muted); font-size:1.1rem; margin-bottom:16px; }
   .title-row { display:flex; flex-wrap:wrap; align-items:center; gap:24px 48px; }
   h1 { font-size:clamp(3rem,7vw,3.75rem); font-weight:500; line-height:1; }
@@ -38,6 +42,8 @@
   .box:hover { color:#fff; background:var(--tr); }
   .box svg { width:30px; height:30px; fill:currentColor; }
 
+  .resume { display:inline-block; margin-top:16px; padding:11px 24px; border:1px solid var(--sec); border-radius:999px; color:var(--white); font-weight:600; font-size:.95rem; transition:.3s; }
+  .resume:hover { background:var(--sec); color:var(--background); }
   .wall { position:relative; overflow:hidden; padding:32px 0; margin-top:24px; }
   .wall::before, .wall::after { content:""; position:absolute; top:0; bottom:0; width:128px; z-index:2; pointer-events:none; }
   .wall::before { left:0; background:linear-gradient(90deg,var(--background),transparent); }
@@ -122,12 +128,14 @@
 
 <section id="home" class="hero">
   <div class="inner">
+    <img class="photo" src="assets/photo.jpg" alt="Shailesh Kumar" width="170" height="170">
     <p class="hello">Hi, I'm Shailesh Kumar</p>
     <div class="title-row">
       <h1>Backend<br>Developer</h1>
       <p class="tagline">Building reliable server-side systems for banking and enterprise with <span class="shiny">Java</span>, Spring Boot and SQL.</p>
     </div>
     <div class="icons" data-icons></div>
+    <a class="resume" href="assets/Shailesh_Kumar_Resume.pdf" download>Download resume</a>
 
     <div class="wall"><div class="track" id="track"></div></div>
 
@@ -162,6 +170,7 @@
   <div class="inner">
     <h2 class="eyebrow shiny">12+ years</h2>
     <h3 class="heading">Experience</h3>
+    <div class="job"><strong>AI-First Software Engineering Program, Airtribe</strong><em>Backend Java and AI tracks</em>Design patterns, DSA, Python for AI, LLM applications, RAG, RAGAS and LangChain.</div>
     <div class="job"><strong>Senior Software Developer, CodeLogs Technologies LLP</strong><em>Dec 2022 - Present</em>Backend for a banking platform: loans, deposits, shares, overdraft and accounting. Cut latency about 50% on key endpoints.</div>
     <div class="job"><strong>Senior Software Developer, SoftPro Business Solutions</strong><em>Dec 2020 - Dec 2022</em>Booking, field collection and canteen products, built end to end.</div>
     <div class="job"><strong>Software Developer, Finetech Soft Solutions</strong><em>Mar 2019 - Dec 2020</em>Travel booking and school management systems.</div>
@@ -214,7 +223,7 @@ document.getElementById('track').innerHTML = row + row;
 
 const featured = [
   ['VertexIQ ERP', 'Live', 'Procurement, inventory, production, quality, sales and finance for meat and frozen food.', 'Spring Boot · SQL Server · AWS', '', 'https://erp.vertexiqsolutions.com/'],
-  ['ExpensiFlow', 'Play Store', 'Multi-tenant invoicing and expense tracking with offline-first sync.', 'Flutter · Java · SQL Server', '', ''],
+  ['ExpensiFlow', 'On Play Store as VertexKhata', 'Multi-tenant invoicing and expense tracking with offline-first sync.', 'Flutter · Java · SQL Server', '', 'https://play.google.com/store/apps/details?id=com.vertexkhata.app'],
   ['Documents Q&A', 'Open source', 'Cited, role-aware answers from company documents, checked in CI.', 'Python · RAG · ChromaDB', 'rag-company-qa', ''],
   ['Invoice Agent', 'Open source', 'Turns invoice photos and text into validated data.', 'Python · FastAPI · AWS Lambda', 'invoice-intake-agent', ''],
   ['Biz Membership', 'Independent', 'Application, approval, verified payment and chapter allocation.', 'Spring Boot · React · Razorpay', '', ''],
