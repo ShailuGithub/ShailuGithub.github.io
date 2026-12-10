@@ -9,7 +9,7 @@
 <!-- Design adapted from the "DarkMinimal" template by Andres Hernandez (MIT License, Copyright (c) 2025 Oscar Hernandez; full text in assets/TEMPLATE-LICENSE.txt) -->
 <style>
   @font-face { font-family:"Montserrat Variable"; src:url("assets/montserrat-latin-wght-normal.woff2") format("woff2-variations"); font-weight:100 900; font-display:swap; }
-  :root { --background:#101010; --sec:#a476ff; --white:#dfdfdf; --muted:#f3f3f398; --tr:#f3f3f310; --line:#ffffff10; }
+  :root { --background:#ffffff; --sec:#7c4dff; --white:#161616; --muted:#5f6170; --tr:#00000014; --line:#00000012; }
   * { font-family:"Montserrat Variable",system-ui,sans-serif; box-sizing:border-box; margin:0; padding:0; }
   *::selection { background:var(--sec); color:var(--background); }
   html { scroll-behavior:smooth; }
@@ -23,7 +23,7 @@
   nav { position:fixed; top:24px; left:50%; transform:translateX(-50%); z-index:100; width:80%; display:flex; justify-content:center; gap:60px; padding:14px; border:1px solid transparent; backdrop-filter:blur(24px); transition:width .4s ease, border-radius .3s, border-color .3s; }
   nav.scrolling { width:528px; border-color:var(--line); border-radius:999px; }
   nav a { color:var(--muted); position:relative; }
-  nav a:hover, nav a.active { color:#fff; }
+  nav a:hover, nav a.active { color:#000; }
   nav a.active::before { content:""; position:absolute; left:-18px; top:50%; width:8px; height:8px; margin-top:-4px; border-radius:50%; background:#a9ff5b; }
 
   .hero { padding:140px 0 56px; }
@@ -35,12 +35,12 @@
   .title-row { display:flex; flex-wrap:wrap; align-items:center; gap:24px 48px; }
   h1 { font-size:clamp(3rem,7vw,3.75rem); font-weight:500; line-height:1; }
   .tagline { flex:1; min-width:260px; color:var(--muted); font-size:clamp(1rem,2.4vw,1.5rem); }
-  .shiny { background:linear-gradient(135deg,#a476ff 25%,#eee5ff 50%,#a476ff 75%); background-size:400% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 3s linear infinite; }
+  .shiny { background:linear-gradient(135deg,#7c4dff 25%,#b9a0ff 50%,#7c4dff 75%); background-size:400% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 3s linear infinite; }
   @keyframes shine { 0% { background-position:100% 50%; } 30%,70% { background-position:0% 50%; } }
 
   .icons { display:flex; gap:8px; margin-top:24px; }
-  .box { display:flex; justify-content:center; align-items:center; width:56px; height:56px; color:var(--muted); border:1px solid var(--tr); border-radius:12px; background:#1414149c; transition:.3s; }
-  .box:hover { color:#fff; background:var(--tr); }
+  .box { display:flex; justify-content:center; align-items:center; width:56px; height:56px; color:var(--muted); border:1px solid var(--tr); border-radius:12px; background:#f6f5fb; transition:.3s; }
+  .box:hover { color:#000; background:var(--tr); }
   .box svg { width:30px; height:30px; fill:currentColor; }
 
   .resume { display:inline-block; margin-top:16px; padding:11px 24px; border:1px solid var(--sec); border-radius:999px; color:var(--white); font-weight:600; font-size:.95rem; transition:.3s; }
@@ -57,7 +57,9 @@
   .split { display:flex; flex-wrap:wrap; gap:32px; align-items:center; padding-top:36px; }
   .what { width:400px; max-width:100%; }
   .what h3 { font-size:2.1rem; font-weight:600; margin-bottom:24px; }
-  details { background:#1414149c; border:1px solid var(--tr); border-radius:16px; margin-bottom:16px; }
+  .what details { margin-bottom:10px; }
+  .what summary { padding:12px 16px; }
+  details { background:#f6f5fb; border:1px solid var(--tr); border-radius:16px; margin-bottom:16px; }
   summary { cursor:pointer; list-style:none; padding:16px; font-size:1.05rem; display:flex; justify-content:space-between; gap:12px; }
   summary::-webkit-details-marker { display:none; }
   summary::after { content:"\2304"; color:var(--sec); }
@@ -66,7 +68,7 @@
   details li::before { content:"\2022"; margin-right:10px; }
   .glitch { position:relative; flex:1; min-width:280px; height:292px; overflow:hidden; }
   .glitch canvas { display:block; width:100%; height:100%; }
-  .glitch::after { content:""; position:absolute; inset:0; background:radial-gradient(circle,rgba(16,16,16,0) 60%,#101010 100%); }
+  .glitch::after { content:""; position:absolute; inset:0; background:radial-gradient(circle,rgba(255,255,255,0) 60%,#ffffff 100%); }
 
   section.block { border-top:1px solid var(--line); padding:48px 0; scroll-margin-top:70px; }
   .eyebrow { font-size:1.1rem; display:inline-block; margin-bottom:8px; font-weight:400; }
@@ -75,7 +77,7 @@
   .projects { display:grid; grid-template-columns:1fr; gap:32px; }
   @media (min-width:768px) { .projects { grid-template-columns:1fr 1fr; } .shot { height:288px; } }
   .shot { height:240px; border-radius:16px; overflow:hidden; margin-bottom:16px; }
-  .shot div { height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:10px; padding:24px; background:radial-gradient(circle at 30% 20%,#2a1f45,#1a1a1a 65%); transition:transform .3s; }
+  .shot div { height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:10px; padding:24px; background:radial-gradient(circle at 30% 20%,#e6dcff,#f4f3f8 65%); transition:transform .3s; }
   .project:hover .shot div { transform:scale(1.05); }
   .shot b { font-size:1.7rem; font-weight:600; }
   .shot span { color:var(--muted); font-size:.85rem; }
@@ -85,8 +87,8 @@
   .meta > div { flex:1; }
   .desc { color:var(--muted); font-size:.9rem; padding:8px 12px 0; }
 
-  .pill { width:100%; display:flex; justify-content:center; gap:8px; margin-top:36px; padding:12px; color:var(--muted); border:1px solid var(--tr); border-radius:999px; background:#1414149c; transition:.3s; }
-  .pill:hover { color:#fff; background:var(--tr); transform:scale(1.03); }
+  .pill { width:100%; display:flex; justify-content:center; gap:8px; margin-top:36px; padding:12px; color:var(--muted); border:1px solid var(--tr); border-radius:999px; background:#f6f5fb; transition:.3s; }
+  .pill:hover { color:#000; background:var(--tr); transform:scale(1.03); }
   .all { margin-top:24px; }
   .all h5 { color:var(--sec); font-size:.95rem; padding:8px 16px; }
   .all li::before { content:none; }
@@ -100,7 +102,7 @@
   .job strong { display:block; color:var(--white); font-size:1.05rem; font-weight:600; }
   .job em { display:block; font-style:normal; color:var(--sec); font-size:.82rem; }
   form { display:flex; flex-direction:column; gap:16px; }
-  input, textarea, button { font-size:1rem; padding:10px 16px; border-radius:8px; border:1px solid var(--tr); background:#1414149c; color:var(--white); }
+  input, textarea, button { font-size:1rem; padding:10px 16px; border-radius:8px; border:1px solid var(--tr); background:#f6f5fb; color:var(--white); }
   input:focus, textarea:focus { outline:2px solid var(--sec); }
   textarea { resize:none; }
   button { background:var(--tr); cursor:pointer; opacity:.7; }
@@ -143,9 +145,15 @@
     <div class="split">
       <div class="what">
         <h3>What I do?</h3>
-        <details><summary>Backend Development</summary><ul><li>Java and Spring Boot services</li><li>REST APIs and role-based access</li><li>Payment gateway integration</li></ul></details>
-        <details><summary>Databases</summary><ul><li>SQL Server and MySQL design</li><li>Query and performance tuning</li><li>Schema migrations with Flyway</li></ul></details>
-        <details><summary>Deployment</summary><ul><li>AWS EC2 on Ubuntu</li><li>AWS Lambda with Java</li><li>Nginx, HTTPS and GlassFish</li></ul></details>
+        <details name="what"><summary>Backend Development</summary><ul><li>Java and Spring Boot services</li><li>REST APIs and microservices</li><li>Login and role-based access with JWT</li></ul></details>
+        <details name="what"><summary>Databases</summary><ul><li>SQL Server and MySQL design</li><li>Query and performance tuning</li><li>Schema migrations with Flyway</li></ul></details>
+        <details name="what"><summary>Web Development</summary><ul><li>React and TypeScript</li><li>Node.js and PHP</li><li>Business websites and WordPress</li></ul></details>
+        <details name="what"><summary>Mobile Apps</summary><ul><li>Flutter apps for Android</li><li>Offline-first sync</li><li>Play Store publishing</li></ul></details>
+        <details name="what"><summary>.NET Development</summary><ul><li>C# and ASP.NET</li><li>Desktop apps with WPF and .NET</li></ul></details>
+        <details name="what"><summary>Integrations</summary><ul><li>Payment gateways: Razorpay, PayPal, Stripe</li><li>SAP integration</li><li>SFTP and third-party APIs</li></ul></details>
+        <details name="what"><summary>Cloud and Deployment</summary><ul><li>AWS EC2 on Ubuntu and AWS Lambda</li><li>Nginx, HTTPS and GlassFish</li><li>Docker and Kubernetes (local projects)</li></ul></details>
+        <details name="what"><summary>AI and Automation</summary><ul><li>LLM applications and RAG</li><li>Python, FastAPI and LangChain</li><li>Document and invoice processing</li></ul></details>
+        <details name="what"><summary>Reports</summary><ul><li>Crystal Reports and JasperReports</li><li>Power BI</li></ul></details>
       </div>
       <div class="glitch"><canvas id="glitch" aria-hidden="true"></canvas></div>
     </div>
@@ -269,7 +277,7 @@ addEventListener('scroll', onScroll, { passive: true });
 // Animated letter wall
 const canvas = document.getElementById('glitch'), ctx = canvas.getContext('2d');
 const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$&*()-_+=/[]{};:<>,0123456789';
-const colors = ['#5e4491', '#a476ff', '#241a38'];
+const colors = ['#9a7fe0', '#7c4dff', '#ddd3f7'];
 const pick = s => s[Math.floor(Math.random() * s.length)];
 let cells = [], cols = 0;
 function draw(i) {
