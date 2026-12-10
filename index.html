@@ -126,6 +126,15 @@
     .hero { padding-top:48px; }
   }
   @media (prefers-reduced-motion:reduce) { .track, .shiny { animation:none; } html { scroll-behavior:auto; } }
+  @media (min-width:768px) {
+    .head { flex-direction:column-reverse; text-align:center; gap:22px; }
+    .intro { flex:none; max-width:760px; }
+    .photo { width:170px; height:170px; }
+    h1 br { display:none; }
+    .title-row { align-items:center; }
+    .icons { justify-content:center; }
+    .hero { padding-top:110px; }
+  }
 </style>
 </head>
 <body>
@@ -143,7 +152,7 @@
     <div class="intro">
     <p class="hello">Hi, I'm Shailesh Kumar</p>
     <div class="title-row">
-      <h1>Java Backend<br>Developer</h1>
+      <h1>Java Backend <br>Developer</h1>
       <p class="tagline">Building reliable server-side systems for banking and enterprise with <span class="shiny">Java</span>, Spring Boot and SQL, and exploring <span class="shiny">AI</span> with LLMs and RAG.</p>
     </div>
     <div class="icons" data-icons></div>
